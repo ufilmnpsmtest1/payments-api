@@ -12,6 +12,12 @@ builder.Services.AddSingleton<PaymentInstructionStore>();
 
 var app = builder.Build();
 
+app.UseExceptionHandler(exceptionApp => exceptionApp.Run(async context =>
+{
+    context.Response.StatusCode = StatusCodes.Status500InternalServerError;
+    await Results.Problem(title: "The request could not be processed.").ExecuteAsync(context);
+}));
+
 app.MapGet("/health", () => Results.Ok(new { status = "ok" }));
 
 app.MapPost("/payments", (PaymentInstruction instruction, PaymentInstructionStore store) =>
