@@ -1,0 +1,1 @@
+- 1.2.0 (planned): update Newtonsoft.Json (GHSA-5crp-9r3c-p9vr).
